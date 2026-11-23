@@ -1,0 +1,559 @@
+/* Copyright (C) 2026 Edgar Bustamante <ebustamantep@gmail.com>
+ * Dogger Fast-Food POS Styles for TakePOS
+ */
+
+/* Hide native TakePOS parallel shoppingcart icons and redundant Floors/Supplements buttons */
+#shoppingcart,
+button[onclick*="LoadProducts('supplements')"] {
+	display: none !important;
+}
+
+/* Top Channel Selector Bar (Mesas 1..N, Ocasional 1..M, Delivery 1..K) */
+#dogger-channel-bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	padding: 6px 10px;
+	background: #1e272e;
+	color: #ffffff;
+	border-bottom: 2px solid #0fb9b1;
+	font-family: sans-serif;
+	z-index: 50;
+	box-sizing: border-box;
+	width: 100%;
+}
+
+.dogger-channel-group {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 4px;
+	padding-right: 8px;
+	border-right: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.dogger-channel-group:last-child {
+	border-right: none;
+}
+
+.dogger-group-title {
+	font-size: 11px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+	color: #a5b1c2;
+	margin-right: 4px;
+	white-space: nowrap;
+}
+
+.dogger-place-btn {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	padding: 5px 10px;
+	border-radius: 6px;
+	border: 1px solid rgba(255, 255, 255, 0.22);
+	background: #2f3640;
+	color: #f5f6fa;
+	font-size: 12px;
+	font-weight: 700;
+	cursor: pointer;
+	transition: all 0.15s ease;
+	white-space: nowrap;
+}
+
+.dogger-place-btn:hover {
+	background: #3d4654;
+	transform: translateY(-1px);
+}
+
+.dogger-place-btn.active {
+	border-color: #ffd32a;
+	box-shadow: 0 0 0 2px #ffd32a;
+	background: #0984e3;
+	color: #ffffff;
+}
+
+.dogger-place-btn.occupied {
+	background: #c23616;
+	border-color: #e84118;
+	color: #ffffff;
+}
+
+.dogger-place-btn.occupied.active {
+	background: #e84118;
+	box-shadow: 0 0 0 2px #ffd32a;
+}
+
+.dogger-place-total {
+	font-size: 11px;
+	background: rgba(0, 0, 0, 0.35);
+	padding: 1px 5px;
+	border-radius: 4px;
+	font-weight: 600;
+}
+
+.dogger-place-unsent {
+	display: inline-block;
+	background: #ffd32a;
+	color: #1e272e;
+	font-size: 10px;
+	font-weight: 800;
+	padding: 1px 5px;
+	border-radius: 10px;
+}
+
+/* Invoice Header Banner inside #poslines */
+.dogger-invoice-banner {
+	margin-bottom: 6px;
+	padding: 6px 8px;
+	border-radius: 6px;
+	color: #ffffff;
+	font-size: 13px;
+}
+
+.dogger-badge-mesa {
+	background: linear-gradient(135deg, #2980b9, #1f618d);
+}
+
+.dogger-badge-ocasional {
+	background: linear-gradient(135deg, #27ae60, #1e8449);
+}
+
+.dogger-badge-delivery {
+	background: linear-gradient(135deg, #d35400, #a04000);
+}
+
+.dogger-banner-main {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.dogger-banner-actions {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+}
+
+.dogger-mini-btn {
+	border: 1px solid rgba(255, 255, 255, 0.6);
+	background: rgba(0, 0, 0, 0.25);
+	color: #ffffff;
+	padding: 3px 8px;
+	border-radius: 4px;
+	font-size: 12px;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.dogger-mini-btn:hover {
+	background: rgba(0, 0, 0, 0.45);
+}
+
+.dogger-mini-btn.has-unsent {
+	background: #ffd32a;
+	color: #1e272e;
+	border-color: #1e272e;
+}
+
+.dogger-unsent-pill {
+	background: #c23616;
+	color: #ffffff;
+	padding: 1px 5px;
+	border-radius: 8px;
+	font-size: 11px;
+}
+
+.dogger-banner-delivery-details,
+.dogger-banner-delivery-prompt {
+	margin-top: 5px;
+	padding: 4px 6px;
+	border-radius: 4px;
+	background: rgba(0, 0, 0, 0.25);
+	font-size: 12px;
+	cursor: pointer;
+}
+
+.dogger-banner-delivery-prompt {
+	background: rgba(255, 211, 42, 0.25);
+	border: 1px dashed #ffd32a;
+	font-weight: 600;
+}
+
+/* Line Customization Controls inside #poslines */
+.dogger-line-controls {
+	margin-top: 4px;
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 5px;
+}
+
+.dogger-line-notes-tag {
+	display: inline-block;
+	background: #fff3cd;
+	color: #856404;
+	border: 1px solid #ffeeba;
+	padding: 2px 6px;
+	border-radius: 4px;
+	font-size: 11px;
+	font-weight: 700;
+}
+
+.dogger-line-customize-btn {
+	background: #0984e3;
+	color: #ffffff;
+	border: none;
+	border-radius: 4px;
+	padding: 2px 8px;
+	font-size: 11px;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.dogger-line-customize-btn:hover {
+	background: #0769b5;
+}
+
+.dogger-line-kitchen-status {
+	font-size: 10px;
+	font-weight: 700;
+	padding: 2px 5px;
+	border-radius: 4px;
+}
+
+.dogger-line-kitchen-status.sent {
+	background: #d4edda;
+	color: #155724;
+}
+
+.dogger-line-kitchen-status.pending {
+	background: #f8d7da;
+	color: #721c24;
+}
+
+/* Product Tile Hybrid Customize Badge (div5) */
+.dogger-tile-customize-btn {
+	position: absolute;
+	top: 4px;
+	left: 4px;
+	z-index: 15;
+	background: rgba(230, 126, 34, 0.95);
+	color: #ffffff;
+	border: 1px solid #ffffff;
+	border-radius: 5px;
+	padding: 4px 7px;
+	font-size: 11px;
+	font-weight: 700;
+	cursor: pointer;
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+}
+
+.dogger-tile-customize-btn:hover {
+	background: #d35400;
+	transform: scale(1.04);
+}
+
+/* Touch Modals (Customization & Delivery) */
+.dogger-modal-overlay {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background: rgba(0, 0, 0, 0.65);
+	z-index: 99999;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 12px;
+	font-family: sans-serif;
+}
+
+.dogger-modal-card {
+	background: #ffffff;
+	color: #2d3436;
+	width: 100%;
+	max-width: 720px;
+	max-height: 92vh;
+	border-radius: 10px;
+	box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+}
+
+.dogger-modal-header {
+	padding: 14px 18px;
+	background: #1e272e;
+	color: #ffffff;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.dogger-modal-header h3 {
+	margin: 0;
+	font-size: 18px;
+	color: #ffffff;
+}
+
+.dogger-modal-close {
+	background: transparent;
+	border: none;
+	color: #ffffff;
+	font-size: 22px;
+	cursor: pointer;
+}
+
+.dogger-modal-body {
+	padding: 16px 18px;
+	overflow-y: auto;
+	flex: 1;
+}
+
+.dogger-section-label {
+	font-size: 13px;
+	font-weight: 800;
+	text-transform: uppercase;
+	color: #636e72;
+	margin: 12px 0 8px 0;
+	border-bottom: 1px solid #dfe6e9;
+	padding-bottom: 4px;
+}
+
+.dogger-section-label:first-child {
+	margin-top: 0;
+}
+
+/* Split Mode Selector when lineQty > 1 */
+.dogger-split-selector {
+	display: flex;
+	gap: 10px;
+	margin-bottom: 12px;
+	background: #f1f2f6;
+	padding: 8px;
+	border-radius: 6px;
+}
+
+.dogger-split-option {
+	flex: 1;
+	padding: 8px 10px;
+	border: 2px solid #ced6e0;
+	border-radius: 6px;
+	background: #ffffff;
+	font-weight: 700;
+	font-size: 13px;
+	cursor: pointer;
+	text-align: center;
+}
+
+.dogger-split-option.selected {
+	border-color: #0984e3;
+	background: #eaf4fc;
+	color: #0984e3;
+}
+
+/* Exclusions Chips */
+.dogger-chips-grid {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-bottom: 10px;
+}
+
+.dogger-chip {
+	padding: 9px 14px;
+	border-radius: 20px;
+	border: 2px solid #b2bec3;
+	background: #f8f9fa;
+	color: #2d3436;
+	font-size: 14px;
+	font-weight: 700;
+	cursor: pointer;
+	user-select: none;
+	transition: all 0.12s ease;
+}
+
+.dogger-chip.selected {
+	background: #d63031;
+	border-color: #b71540;
+	color: #ffffff;
+}
+
+.dogger-note-input {
+	width: 100%;
+	padding: 9px 12px;
+	border: 1px solid #b2bec3;
+	border-radius: 6px;
+	font-size: 14px;
+	box-sizing: border-box;
+	margin-top: 4px;
+}
+
+/* Paid Extras Grid */
+.dogger-extras-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+	gap: 8px;
+}
+
+.dogger-extra-card {
+	border: 2px solid #dfe6e9;
+	border-radius: 8px;
+	padding: 8px 10px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	background: #ffffff;
+}
+
+.dogger-extra-card.active {
+	border-color: #27ae60;
+	background: #eefaf2;
+}
+
+.dogger-extra-info {
+	display: flex;
+	flex-direction: column;
+	padding-right: 6px;
+}
+
+.dogger-extra-name {
+	font-size: 13px;
+	font-weight: 700;
+	color: #2d3436;
+}
+
+.dogger-extra-price {
+	font-size: 12px;
+	color: #27ae60;
+	font-weight: 700;
+}
+
+.dogger-extra-stepper {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.dogger-stepper-btn {
+	width: 30px;
+	height: 30px;
+	border-radius: 6px;
+	border: 1px solid #b2bec3;
+	background: #f1f2f6;
+	font-size: 16px;
+	font-weight: 800;
+	cursor: pointer;
+}
+
+.dogger-stepper-btn.plus {
+	background: #27ae60;
+	color: #ffffff;
+	border-color: #1e8449;
+}
+
+.dogger-stepper-qty {
+	min-width: 20px;
+	text-align: center;
+	font-weight: 800;
+	font-size: 14px;
+}
+
+/* Delivery Form Grid */
+.dogger-form-grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 12px;
+}
+
+.dogger-form-group {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.dogger-form-group.full {
+	grid-column: 1 / -1;
+}
+
+.dogger-form-group label {
+	font-size: 12px;
+	font-weight: 700;
+	color: #2d3436;
+}
+
+.dogger-form-group input,
+.dogger-form-group textarea {
+	padding: 8px 10px;
+	border: 1px solid #b2bec3;
+	border-radius: 6px;
+	font-size: 14px;
+}
+
+.dogger-fee-presets {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-top: 4px;
+}
+
+.dogger-fee-btn {
+	padding: 6px 12px;
+	border-radius: 6px;
+	border: 1px solid #0984e3;
+	background: #eaf4fc;
+	color: #0984e3;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.dogger-fee-btn:hover {
+	background: #0984e3;
+	color: #ffffff;
+}
+
+/* Modal Footer */
+.dogger-modal-footer {
+	padding: 12px 18px;
+	background: #f1f2f6;
+	border-top: 1px solid #dfe6e9;
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 10px;
+}
+
+.dogger-btn {
+	padding: 10px 18px;
+	border-radius: 6px;
+	font-size: 14px;
+	font-weight: 700;
+	cursor: pointer;
+	border: 1px solid transparent;
+}
+
+.dogger-btn-cancel {
+	background: #dfe6e9;
+	color: #2d3436;
+}
+
+.dogger-btn-clear {
+	background: #fff3cd;
+	color: #856404;
+	border-color: #ffeeba;
+}
+
+.dogger-btn-save {
+	background: #27ae60;
+	color: #ffffff;
+}
