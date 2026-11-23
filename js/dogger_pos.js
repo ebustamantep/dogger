@@ -22,16 +22,19 @@
 	function ensureDefaultPlace() {
 		if (typeof window.place === "undefined" || window.place === "" || window.place === 0 || window.place === "0") {
 			window.place = "M1";
+			try { place = "M1"; } catch (e) {}
+		} else if (/^[1-9][0-9]*$/.test(String(window.place))) {
+			window.place = "M" + String(window.place);
+			try { place = window.place; } catch (e) {}
 		}
 	}
 
 	function syncTakePosPlace(newPlace, newInvoiceId) {
 		window.place = newPlace;
-		// Note: in takepos/index.php, `var place` and `var invoiceid` are declared inside $(document).ready(...)
-		// or global scope depending on context; setting window.place AND using #poslines.load directly
-		// guarantees the exact place and invoiceid are sent to takepos/invoice.php.
+		try { place = newPlace; } catch (e) {}
 		if (typeof newInvoiceId !== "undefined") {
 			window.invoiceid = newInvoiceId;
+			try { invoiceid = newInvoiceId; } catch (e) {}
 			$("#invoiceid").val(newInvoiceId > 0 ? String(newInvoiceId) : "");
 		}
 	}
@@ -42,6 +45,10 @@
 		var invId = (typeof forceInvoiceId !== "undefined") ? forceInvoiceId : (parseInt($("#invoiceid").val() || "0", 10) || 0);
 		if (invId > 0) {
 			window.invoiceid = invId;
+			try { invoiceid = invId; } catch (e) {}
+		} else {
+			window.invoiceid = 0;
+			try { invoiceid = 0; } catch (e) {}
 		}
 		var url = cfg.invoiceUrl + "?place=" + encodeURIComponent(window.place) + "&invoiceid=" + encodeURIComponent(invId > 0 ? invId : 0);
 		$("#poslines").load(url, function () {
@@ -600,6 +607,12 @@
 	/* ---- Init & AJAX Listeners ---- */
 	$(document).ready(function () {
 		ensureDefaultPlace();
+		// Override native TakePOS Refresh() so it never calls invoice.php with place=0 or a stale invoiceid
+		window.Refresh = function () {
+			ensureDefaultPlace();
+			var invId = parseInt($("#invoiceid").val() || "0", 10) || 0;
+			reloadPosLines(invId);
+		};
 		renderChannelBar();
 		replaceRedundantButtons();
 		decorateProductTiles();

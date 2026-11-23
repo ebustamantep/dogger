@@ -359,9 +359,10 @@ class ActionsDogger extends CommonHookActions
 		var bannerHtml = '.json_encode($bannerHtml, $jsonflags).';
 		var firstCell = $("table.postablelines tr.liste_titre td.linecoldescription").first();
 		if (firstCell.length) {
-			// Remove native TakePOS Place ? / Floor ? lines inside the description header cell
+			// Remove any previous Dogger banner AND any native TakePOS Place / Floor elements inside the description header cell
+			firstCell.find("#dogger-invoice-banner, .dogger-invoice-banner").remove();
 			firstCell.contents().filter(function() {
-				return this.nodeType === 3 || (this.nodeType === 1 && this.tagName !== "INPUT" && this.id !== "dogger-invoice-banner");
+				return this.nodeType === 3 || (this.nodeType === 1 && this.tagName !== "INPUT");
 			}).remove();
 			firstCell.prepend(bannerHtml);
 		}
