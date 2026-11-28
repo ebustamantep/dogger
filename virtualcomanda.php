@@ -242,6 +242,39 @@ llxHeader('', $langs->trans('DoggerVirtualComandaTitle'), '', '', 0, 0, '', '', 
 	gap: 10px;
 	margin-bottom: 12px;
 }
+.vc-header-right {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	flex-wrap: wrap;
+}
+.vc-fullscreen-btn {
+	padding: 8px 14px;
+	font-size: 13px;
+	font-weight: 700;
+	border: 1px solid #2d3436;
+	border-radius: 6px;
+	background: #ffffff;
+	color: #2d3436;
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+.vc-fullscreen-btn:hover {
+	background: #dfe6e9;
+}
+body.vc-fullscreen {
+	overflow: hidden;
+}
+body.vc-fullscreen .vc-container {
+	position: fixed;
+	inset: 0;
+	z-index: 99999;
+	background: #f4f6f9;
+	overflow-y: auto;
+	padding: 16px 22px;
+}
 </style>
 
 <div class="vc-container">
@@ -255,10 +288,15 @@ llxHeader('', $langs->trans('DoggerVirtualComandaTitle'), '', '', 0, 0, '', '', 
 				<span class="fa fa-history"></span> <?php echo dol_escape_htmltag($langs->trans('DoggerVirtualHistoryTab')); ?>
 			</button>
 		</div>
-		<div class="vc-legend" id="vc-legend">
-			<span><span class="vc-dot green"></span>&lt; 10 min</span>
-			<span><span class="vc-dot yellow"></span>10 - 20 min</span>
-			<span><span class="vc-dot red"></span>&gt; 20 min</span>
+		<div class="vc-header-right">
+			<div class="vc-legend" id="vc-legend">
+				<span><span class="vc-dot green"></span>&lt; 10 min</span>
+				<span><span class="vc-dot yellow"></span>10 - 20 min</span>
+				<span><span class="vc-dot red"></span>&gt; 20 min</span>
+			</div>
+			<button type="button" class="vc-fullscreen-btn" id="vc-fullscreen-btn" onclick="vcToggleFullscreen()">
+				<span class="fa fa-expand"></span> <span id="vc-fullscreen-label">Pantalla completa</span>
+			</button>
 		</div>
 	</div>
 
@@ -457,7 +495,42 @@ llxHeader('', $langs->trans('DoggerVirtualComandaTitle'), '', '', 0, 0, '', '', 
 		}
 	};
 
+	function applyFullscreenUI(isFs) {
+		var btn = $("#vc-fullscreen-btn");
+		if (isFs) {
+			$("body").addClass("vc-fullscreen");
+			btn.find(".fa").removeClass("fa-expand").addClass("fa-compress");
+			$("#vc-fullscreen-label").text("Pantalla normal");
+		} else {
+			$("body").removeClass("vc-fullscreen");
+			btn.find(".fa").removeClass("fa-compress").addClass("fa-expand");
+			$("#vc-fullscreen-label").text("Pantalla completa");
+		}
+	}
+
+	window.vcToggleFullscreen = function () {
+		var willBeFs = !$("body").hasClass("vc-fullscreen");
+		applyFullscreenUI(willBeFs);
+		try {
+			localStorage.setItem("dogger_vc_fullscreen", willBeFs ? "1" : "0");
+		} catch (e) {}
+		if (willBeFs) {
+			if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
+				document.documentElement.requestFullscreen().catch(function () {});
+			}
+		} else {
+			if (document.exitFullscreen && document.fullscreenElement) {
+				document.exitFullscreen().catch(function () {});
+			}
+		}
+	};
+
 	$(document).ready(function () {
+		try {
+			if (localStorage.getItem("dogger_vc_fullscreen") === "1") {
+				applyFullscreenUI(true);
+			}
+		} catch (e) {}
 		vcLoadActive();
 		// Auto-refresh active orders every 5 seconds
 		setInterval(vcLoadActive, 5000);
