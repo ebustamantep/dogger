@@ -516,7 +516,31 @@
 		$("body").append(overlay);
 	}
 
-	/* ---- 5. Thermal Kitchen Order Print Trigger ---- */
+	/* ---- 5. Thermal Kitchen Order & VirtualComanda Trigger ---- */
+	function showDoggerToast(msg, isWarn) {
+		var toast = $('<div class="dogger-toast"></div>')
+			.text(msg)
+			.css({
+				position: "fixed",
+				top: "18px",
+				right: "18px",
+				zIndex: 999999,
+				padding: "12px 18px",
+				borderRadius: "8px",
+				fontWeight: "700",
+				fontSize: "14px",
+				color: "#fff",
+				background: isWarn ? "#e67e22" : "#27ae60",
+				boxShadow: "0 6px 18px rgba(0,0,0,0.3)"
+			});
+		$("body").append(toast);
+		setTimeout(function () {
+			toast.fadeOut(300, function () {
+				toast.remove();
+			});
+		}, 2600);
+	}
+
 	window.DoggerPrintKitchenOrder = function (mode) {
 		var cfg = getCfg();
 		if (!cfg) {
@@ -524,23 +548,52 @@
 		}
 		ensureDefaultPlace();
 		var invoiceId = parseInt($("#invoiceid").val() || "0", 10) || 0;
-		var url = cfg.kitchenUrl + "?place=" + encodeURIComponent(window.place) + "&facid=" + encodeURIComponent(invoiceId) + "&mode=" + encodeURIComponent(mode || "new") + "&token=" + encodeURIComponent(cfg.token);
+		var kitchenMode = cfg.kitchenMode || "both";
 
-		if ($.colorbox) {
-			$.colorbox({
-				href: url,
-				width: "440px",
-				height: "85%",
-				transition: "none",
-				iframe: true,
-				title: cfg.i18n.kitchenOrder,
-				onClosed: function () {
-					window.DoggerAfterKitchenPrint();
-				}
-			});
-		} else {
-			window.open(url, "dogger_kitchen", "width=420,height=700,scrollbars=yes");
+		function openThermalPrinter() {
+			var url = cfg.kitchenUrl + "?place=" + encodeURIComponent(window.place) + "&facid=" + encodeURIComponent(invoiceId) + "&mode=" + encodeURIComponent(mode || "new") + "&token=" + encodeURIComponent(cfg.token);
+			if ($.colorbox) {
+				$.colorbox({
+					href: url,
+					width: "440px",
+					height: "85%",
+					transition: "none",
+					iframe: true,
+					title: cfg.i18n.kitchenOrder,
+					onClosed: function () {
+						window.DoggerAfterKitchenPrint();
+					}
+				});
+			} else {
+				window.open(url, "dogger_kitchen", "width=420,height=700,scrollbars=yes");
+			}
 		}
+
+		if (kitchenMode === "printer") {
+			openThermalPrinter();
+			return;
+		}
+
+		var markPrinted = (kitchenMode === "virtual") ? 1 : 0;
+		$.post(cfg.ajaxUrl, {
+			action: "send_virtual_comanda",
+			token: cfg.token,
+			place: window.place,
+			invoiceid: invoiceId,
+			mark_printed: markPrinted
+		}, function (resp) {
+			if (kitchenMode === "virtual") {
+				if (resp && resp.result > 0) {
+					showDoggerToast("✓ " + (cfg.i18n.virtualSentOk || "Comanda enviada a VirtualComanda"), false);
+					reloadPosLines(invoiceId);
+				} else {
+					showDoggerToast(cfg.i18n.virtualNoNewItems || "No hay productos nuevos pendientes por enviar", true);
+				}
+			} else {
+				// 'both': virtual order created (if new items existed), now open thermal printer which marks special_code = 4
+				openThermalPrinter();
+			}
+		}, "json");
 	};
 
 	window.DoggerAfterKitchenPrint = function () {

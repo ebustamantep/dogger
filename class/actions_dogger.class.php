@@ -131,6 +131,7 @@ class ActionsDogger extends CommonHookActions
 			'extrasCategoryId' => getDolGlobalInt('DOGGER_EXTRAS_CATEGORY_ID', 0),
 			'deliveryProductId' => getDolGlobalInt('DOGGER_DELIVERY_PRODUCT_ID', 0),
 			'deliveryFeePresets' => $feePresets,
+			'kitchenMode' => getDolGlobalString('DOGGER_KITCHEN_MODE', 'both'),
 			'i18n' => array(
 				'tables' => $langs->transnoentities('DoggerChannelTables'),
 				'ocasional' => $langs->transnoentities('DoggerChannelOcasional'),
@@ -158,6 +159,8 @@ class ActionsDogger extends CommonHookActions
 				'saveDelivery' => $langs->transnoentities('DoggerSaveDelivery'),
 				'newSale' => $langs->transnoentities('DoggerNewSale'),
 				'confirmClearOrder' => $langs->transnoentities('DoggerConfirmClearOrder'),
+				'virtualSentOk' => $langs->transnoentities('DoggerVirtualSentOk'),
+				'virtualNoNewItems' => $langs->transnoentities('DoggerVirtualNoNewItems'),
 			),
 		);
 

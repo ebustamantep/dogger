@@ -40,6 +40,7 @@ if (!$res) {
 require_once DOL_DOCUMENT_ROOT.'/compta/facture/class/facture.class.php';
 require_once __DIR__.'/../class/doggerpos.class.php';
 require_once __DIR__.'/../class/doggerordermeta.class.php';
+require_once __DIR__.'/../class/doggerkitchenorder.class.php';
 
 /**
  * @var Conf $conf
@@ -241,6 +242,54 @@ if ($action === 'clear_place_order') {
 		$db->commit();
 	}
 	echo json_encode(array('result' => 1, 'place' => $place));
+	exit;
+}
+
+if ($action === 'send_virtual_comanda') {
+	$invoiceid = GETPOSTINT('invoiceid');
+	$markPrinted = GETPOSTISSET('mark_printed') ? (bool) GETPOSTINT('mark_printed') : true;
+
+	$inv = new Facture($db);
+	if ($invoiceid > 0) {
+		$inv->fetch($invoiceid);
+	} else {
+		$inv->fetch(0, '(PROV-POS'.$terminal.'-'.$place.')');
+	}
+	if (empty($inv->id)) {
+		echo json_encode(array('result' => 0, 'error' => 'NoOrder'));
+		exit;
+	}
+
+	$ko = new DoggerKitchenOrder($db);
+	$resId = $ko->createFromInvoice($inv, $place, $user, $markPrinted);
+	if ($resId < 0) {
+		echo json_encode(array('result' => -1, 'error' => $ko->error));
+	} else {
+		echo json_encode(array('result' => $resId > 0 ? 1 : 0, 'id' => (int) $resId));
+	}
+	exit;
+}
+
+if ($action === 'get_virtual_comandas') {
+	$ko = new DoggerKitchenOrder($db);
+	$orders = $ko->fetchPending();
+	echo json_encode(array('result' => 1, 'orders' => $orders));
+	exit;
+}
+
+if ($action === 'mark_comanda_processed') {
+	$id = GETPOSTINT('id');
+	$ko = new DoggerKitchenOrder($db);
+	$res = $ko->markProcessed($id, $user);
+	echo json_encode(array('result' => $res > 0 ? 1 : -1, 'error' => $ko->error));
+	exit;
+}
+
+if ($action === 'get_comandas_history') {
+	$date = GETPOST('date', 'aZ09');
+	$ko = new DoggerKitchenOrder($db);
+	$orders = $ko->fetchHistoryByDate($date);
+	echo json_encode(array('result' => 1, 'orders' => $orders));
 	exit;
 }
 

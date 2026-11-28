@@ -106,6 +106,7 @@ class modDogger extends DolibarrModules
 			2 => array('DOGGER_NUM_OCASIONAL', 'chaine', '4', 'Number of walk-in / to-go slots in TakePOS', 0, 'current', 0),
 			3 => array('DOGGER_NUM_DELIVERY', 'chaine', '4', 'Number of delivery slots in TakePOS', 0, 'current', 0),
 			4 => array('DOGGER_DELIVERY_FEES_PRESETS', 'chaine', '0,1,2,3', 'Preset delivery fee amounts separated by comma', 0, 'current', 0),
+			5 => array('DOGGER_KITCHEN_MODE', 'chaine', 'both', 'Kitchen order mode: both, virtual, printer', 0, 'current', 0),
 		);
 
 		if (!isModEnabled("dogger")) {
@@ -154,6 +155,21 @@ class modDogger extends DolibarrModules
 			'mainmenu' => 'dogger',
 			'leftmenu' => '',
 			'url' => '/dogger/doggerindex.php',
+			'langs' => 'dogger@dogger',
+			'position' => 1000 + $r,
+			'enabled' => "isModEnabled('dogger')",
+			'perms' => '1',
+			'target' => '',
+			'user' => 2,
+		);
+		$this->menu[$r++] = array(
+			'fk_menu' => '',
+			'type' => 'top',
+			'titre' => 'VirtualComanda',
+			'prefix' => img_picto('', 'fa-utensils', 'class="pictofixedwidth valignmiddle"'),
+			'mainmenu' => 'virtualcomanda',
+			'leftmenu' => '',
+			'url' => '/dogger/virtualcomanda.php',
 			'langs' => 'dogger@dogger',
 			'position' => 1000 + $r,
 			'enabled' => "isModEnabled('dogger')",

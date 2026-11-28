@@ -101,6 +101,16 @@ $item = $formSetup->newItem('DOGGER_NUM_DELIVERY');
 $item->defaultFieldValue = '4';
 $item->helpText = $langs->transnoentities('DOGGER_NUM_DELIVERYHelp');
 
+$kitchenModes = array(
+	'both' => $langs->transnoentities('DoggerKitchenModeBoth'),
+	'virtual' => $langs->transnoentities('DoggerKitchenModeVirtual'),
+	'printer' => $langs->transnoentities('DoggerKitchenModePrinter'),
+);
+$item = $formSetup->newItem('DOGGER_KITCHEN_MODE');
+$item->setAsSelect($kitchenModes);
+$item->defaultFieldValue = 'both';
+$item->helpText = $langs->transnoentities('DOGGER_KITCHEN_MODEHelp');
+
 // Section 2: Catalog, Extras & Delivery Service
 $formSetup->newItem('DoggerCatalogSection')->setAsTitle();
 
